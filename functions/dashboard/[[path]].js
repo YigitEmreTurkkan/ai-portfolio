@@ -588,10 +588,12 @@ const link=(v)=>{if(!v)return '';const u=/^https?:/i.test(v)?v:'https://'+v;retu
 function renderAca(){
   const rows=ACA.rows,week=Date.now()-7*864e5;
   const waiting=a=>a.durum==='yeni'||a.durum==='arandı';
+  const sent={};rows.forEach(a=>{const e=String(a.email).toLowerCase();sent[e]=(sent[e]||0)+1});
+  const dup=a=>{const n=sent[String(a.email).toLowerCase()];return n>1?'<span class="pill" style="background:#b45309;color:#fff">mükerrer ×'+n+'</span>':''};
   let h='<div class="kpis">'+kpi('Toplam başvuru',rows.length)+kpi('Son 7 gün',rows.filter(a=>new Date(a.created_at)>week).length)+ACA.people.map(p=>kpi(p+': görüşülecek',rows.filter(a=>a.sorumlu===p&&waiting(a)).length)).join('')+kpi('Kabul',rows.filter(a=>a.durum==='kabul').length)+'</div><h2>Başvurular</h2>';
   h+='<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px">'+['Tümü',...ACA.people].map((p,k)=>{const on=(k?p:'')===ACAWHO;return '<button onclick="acaWho('+(k-1)+')" style="'+(on?'font-weight:800;border-width:2px':'opacity:.6')+'">'+esc(p)+'</button>'}).join('')+'</div>';
   const mark=(a,i,v,t)=>'<button onclick="acaSet('+i+',&quot;durum&quot;,&quot;'+v+'&quot;)" style="'+(a.durum===v?'font-weight:800;border-width:2px':'opacity:.7')+'">'+(a.durum===v?'✓ ':'')+t+'</button>';
-  h+=rows.map((a,i)=>ACAWHO&&a.sorumlu!==ACAWHO?'':'<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0;flex-wrap:wrap"><span><b>'+esc(a.ad+' '+a.soyad)+'</b><span class="pill b">'+esc(a.program)+'</span></span><span class="mu">'+new Date(a.created_at).toLocaleDateString('tr-TR')+'</span></div>'+
+  h+=rows.map((a,i)=>ACAWHO&&a.sorumlu!==ACAWHO?'':'<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0;flex-wrap:wrap"><span><b>'+esc(a.ad+' '+a.soyad)+'</b><span class="pill b">'+esc(a.program)+'</span>'+dup(a)+'</span><span class="mu">'+new Date(a.created_at).toLocaleDateString('tr-TR')+'</span></div>'+
     '<div class="mu">'+esc([a.universite,a.bolum,a.sinif].filter(Boolean).join(' · '))+(a.sigorta?' · sigorta: '+esc(a.sigorta):'')+'</div>'+
     '<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a href="mailto:'+esc(a.email)+'">'+esc(a.email)+'</a><a href="tel:'+esc(a.telefon)+'">'+esc(a.telefon)+'</a>'+link(a.linkedin)+link(a.portfolyo)+(a.cv_path?'<a href="/dashboard/api/academy/cv?id='+esc(a.id)+'">CV indir</a>':'<span class="mu">CV yok</span>')+'</div>'+
     (a.tanitim?'<details><summary>Tanıtım yazısı</summary><div class="note">'+esc(a.tanitim)+'</div></details>':'')+
