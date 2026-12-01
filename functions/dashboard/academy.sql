@@ -18,8 +18,10 @@ create table if not exists public.academy_applications (
   cv_path text,
   cv_name text,
   durum text not null default 'yeni',
-  note text not null default ''
+  note text not null default '',
+  sorumlu text not null default ''
 );
+alter table public.academy_applications add column if not exists sorumlu text not null default '';
 create index if not exists academy_applications_created on public.academy_applications (created_at desc);
 alter table public.academy_applications enable row level security;
 revoke all on public.academy_applications from public, anon, authenticated;

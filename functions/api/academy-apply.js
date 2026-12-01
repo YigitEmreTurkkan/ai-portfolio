@@ -50,6 +50,11 @@ export async function onRequestPost({ request, env }) {
     if (!up.ok) return reply(origin, 502, { error: 'upload' });
   }
 
+  // Applications are shared out in turn between the two interviewers.
+  const last = await fetch(base + '/rest/v1/academy_applications?select=sorumlu&order=created_at.desc&limit=1', { headers: auth });
+  if (!last.ok) return reply(origin, 502, { error: 'db' });
+  row.sorumlu = (await last.json())[0]?.sorumlu === 'Birkan' ? 'Yiğit' : 'Birkan';
+
   const ins = await fetch(base + '/rest/v1/academy_applications', { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
   if (!ins.ok) {
     if (row.cv_path) await fetch(base + '/storage/v1/object/academy-cv/' + row.cv_path, { method: 'DELETE', headers: auth });

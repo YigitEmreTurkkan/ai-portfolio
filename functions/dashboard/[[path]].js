@@ -314,6 +314,7 @@ async function produstraApi(request, env, url, path) {
 // ---------- T4 Academy applications (written by functions/api/academy-apply.js) ----------
 
 const STATES = ['yeni', 'arandı', 'görüşüldü', 'kabul', 'ret'];
+const PEOPLE = ['Birkan', 'Yiğit'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 async function academyApi(request, env, url, path) {
@@ -329,7 +330,7 @@ async function academyApi(request, env, url, path) {
   if (request.method === 'GET' && sub === '') {
     const r = await fetch(sbUrl(env, 'academy_applications?select=*&order=created_at.desc&limit=1000'), { headers: sbHeaders(env) });
     if (!r.ok) return json({ error: 'academy_applications ' + r.status }, 502);
-    return json({ rows: await r.json(), states: STATES });
+    return json({ rows: await r.json(), states: STATES, people: PEOPLE });
   }
   if (request.method === 'GET' && sub === '/cv') {
     const a = await one(url.searchParams.get('id') || '');
@@ -349,6 +350,7 @@ async function academyApi(request, env, url, path) {
   if (sub === '/update') {
     const patch = {};
     if (STATES.includes(b.durum)) patch.durum = b.durum;
+    if (PEOPLE.includes(b.sorumlu)) patch.sorumlu = b.sorumlu;
     if (typeof b.note === 'string') patch.note = b.note.trim().slice(0, 500);
     if (!Object.keys(patch).length) return json({ error: 'invalid' }, 400);
     r = await fetch(sbUrl(env, 'academy_applications?id=eq.' + a.id), { method: 'PATCH', headers: sbHeaders(env), body: JSON.stringify(patch) });
@@ -573,7 +575,8 @@ function tab(n){
   if(n==='pro'&&!PRO)loadPro();
   if(n==='aca')loadAca();
 }
-let ACA=null;
+let ACA=null,ACAWHO='';
+function acaWho(i){ACAWHO=i<0?'':ACA.people[i];renderAca()}
 async function loadAca(){
   const r=await fetch('/dashboard/api/academy',{cache:'no-store'});
   if(r.status===401){location.reload();return}
@@ -584,12 +587,16 @@ async function loadAca(){
 const link=(v)=>{if(!v)return '';const u=/^https?:/i.test(v)?v:'https://'+v;return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(v)+'</a>'};
 function renderAca(){
   const rows=ACA.rows,week=Date.now()-7*864e5;
-  let h='<div class="kpis">'+kpi('Toplam başvuru',rows.length)+kpi('Son 7 gün',rows.filter(a=>new Date(a.created_at)>week).length)+kpi('Bakılmadı',rows.filter(a=>a.durum==='yeni').length)+'</div><h2>Başvurular</h2>';
-  h+=rows.map((a,i)=>'<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0;flex-wrap:wrap"><span><b>'+esc(a.ad+' '+a.soyad)+'</b><span class="pill b">'+esc(a.program)+'</span></span><span class="mu">'+new Date(a.created_at).toLocaleDateString('tr-TR')+'</span></div>'+
+  const waiting=a=>a.durum==='yeni'||a.durum==='arandı';
+  let h='<div class="kpis">'+kpi('Toplam başvuru',rows.length)+kpi('Son 7 gün',rows.filter(a=>new Date(a.created_at)>week).length)+ACA.people.map(p=>kpi(p+': görüşülecek',rows.filter(a=>a.sorumlu===p&&waiting(a)).length)).join('')+kpi('Kabul',rows.filter(a=>a.durum==='kabul').length)+'</div><h2>Başvurular</h2>';
+  h+='<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px">'+['Tümü',...ACA.people].map((p,k)=>{const on=(k?p:'')===ACAWHO;return '<button onclick="acaWho('+(k-1)+')" style="'+(on?'font-weight:800;border-width:2px':'opacity:.6')+'">'+esc(p)+'</button>'}).join('')+'</div>';
+  const mark=(a,i,v,t)=>'<button onclick="acaSet('+i+',&quot;durum&quot;,&quot;'+v+'&quot;)" style="'+(a.durum===v?'font-weight:800;border-width:2px':'opacity:.7')+'">'+(a.durum===v?'✓ ':'')+t+'</button>';
+  h+=rows.map((a,i)=>ACAWHO&&a.sorumlu!==ACAWHO?'':'<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0;flex-wrap:wrap"><span><b>'+esc(a.ad+' '+a.soyad)+'</b><span class="pill b">'+esc(a.program)+'</span></span><span class="mu">'+new Date(a.created_at).toLocaleDateString('tr-TR')+'</span></div>'+
     '<div class="mu">'+esc([a.universite,a.bolum,a.sinif].filter(Boolean).join(' · '))+(a.sigorta?' · sigorta: '+esc(a.sigorta):'')+'</div>'+
     '<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a href="mailto:'+esc(a.email)+'">'+esc(a.email)+'</a><a href="tel:'+esc(a.telefon)+'">'+esc(a.telefon)+'</a>'+link(a.linkedin)+link(a.portfolyo)+(a.cv_path?'<a href="/dashboard/api/academy/cv?id='+esc(a.id)+'">CV indir</a>':'<span class="mu">CV yok</span>')+'</div>'+
     (a.tanitim?'<details><summary>Tanıtım yazısı</summary><div class="note">'+esc(a.tanitim)+'</div></details>':'')+
-    '<div class="form" style="margin-top:10px"><select onchange="acaSet('+i+',&quot;durum&quot;,this.value)">'+ACA.states.map(x=>'<option'+(x===a.durum?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select><input type="text" placeholder="Not" value="'+esc(a.note||'')+'" onchange="acaSet('+i+',&quot;note&quot;,this.value)"><button onclick="acaDel('+i+',this)">Sil</button></div></div>').join('')||'<div class="mu">Henüz başvuru yok</div>';
+    '<div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:8px">'+mark(a,i,'görüşüldü','Görüşüldü')+mark(a,i,'kabul','Kabul')+mark(a,i,'ret','Ret')+'</div>'+
+    '<div class="form" style="margin-top:10px"><select onchange="acaSet('+i+',&quot;sorumlu&quot;,this.value)">'+ACA.people.map(x=>'<option'+(x===a.sorumlu?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select><select onchange="acaSet('+i+',&quot;durum&quot;,this.value)">'+ACA.states.map(x=>'<option'+(x===a.durum?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select><input type="text" placeholder="Not" value="'+esc(a.note||'')+'" onchange="acaSet('+i+',&quot;note&quot;,this.value)"><button onclick="acaDel('+i+',this)">Sil</button></div></div>').join('')||'<div class="mu">Henüz başvuru yok</div>';
   $('aca').innerHTML=h;
 }
 async function acaPost(p,b){
