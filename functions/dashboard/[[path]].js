@@ -311,6 +311,54 @@ async function produstraApi(request, env, url, path) {
   return json({ ledger: L });
 }
 
+// ---------- T4 Academy applications (written by functions/api/academy-apply.js) ----------
+
+const STATES = ['yeni', 'arandı', 'görüşüldü', 'kabul', 'ret'];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+async function academyApi(request, env, url, path) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return json({ error: 'Supabase tanımlı değil' }, 503);
+  const sub = path.slice('/dashboard/api/academy'.length);
+  const one = async (id) => {
+    if (!UUID.test(id)) return null;
+    const r = await fetch(sbUrl(env, 'academy_applications?id=eq.' + id + '&select=id,cv_path,cv_name'), { headers: sbHeaders(env) });
+    return r.ok ? (await r.json())[0] || null : null;
+  };
+  const file = (p) => env.SUPABASE_URL.replace(/\/$/, '') + '/storage/v1/object/academy-cv/' + encodeURIComponent(p);
+
+  if (request.method === 'GET' && sub === '') {
+    const r = await fetch(sbUrl(env, 'academy_applications?select=*&order=created_at.desc&limit=1000'), { headers: sbHeaders(env) });
+    if (!r.ok) return json({ error: 'academy_applications ' + r.status }, 502);
+    return json({ rows: await r.json(), states: STATES });
+  }
+  if (request.method === 'GET' && sub === '/cv') {
+    const a = await one(url.searchParams.get('id') || '');
+    if (!a || !a.cv_path) return json({ error: 'not found' }, 404);
+    const r = await fetch(file(a.cv_path), { headers: sbHeaders(env) });
+    if (!r.ok) return json({ error: 'cv ' + r.status }, 502);
+    // always a download, never rendered on our origin (the file comes from a stranger)
+    return new Response(r.body, { headers: { ...baseHeaders, 'Content-Type': 'application/octet-stream', 'Content-Disposition': "attachment; filename*=UTF-8''" + encodeURIComponent(a.cv_name || a.cv_path) } });
+  }
+  if (request.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!sameOrigin(request, url)) return json({ error: 'origin' }, 403);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'json' }, 400); }
+  const a = await one(String(b.id || ''));
+  if (!a) return json({ error: 'not found' }, 404);
+  let r;
+  if (sub === '/update') {
+    const patch = {};
+    if (STATES.includes(b.durum)) patch.durum = b.durum;
+    if (typeof b.note === 'string') patch.note = b.note.trim().slice(0, 500);
+    if (!Object.keys(patch).length) return json({ error: 'invalid' }, 400);
+    r = await fetch(sbUrl(env, 'academy_applications?id=eq.' + a.id), { method: 'PATCH', headers: sbHeaders(env), body: JSON.stringify(patch) });
+  } else if (sub === '/delete') {
+    if (a.cv_path) await fetch(file(a.cv_path), { method: 'DELETE', headers: sbHeaders(env) });
+    r = await fetch(sbUrl(env, 'academy_applications?id=eq.' + a.id), { method: 'DELETE', headers: sbHeaders(env) });
+  } else return json({ error: 'not found' }, 404);
+  return r.ok ? json({ ok: true }) : json({ error: 'db ' + r.status }, 502);
+}
+
 // ---------- routes ----------
 
 // Password required (26 Nov 2026). Never set to true again: the panel shows revenue.
@@ -354,6 +402,8 @@ export async function onRequest({ request, env }) {
   }
 
   if (path.startsWith('/dashboard/api/produstra')) return safe(() => produstraApi(request, env, url, path)).then((r) => (r instanceof Response ? r : json(r, 500)));
+
+  if (path === '/dashboard/api/academy' || path.startsWith('/dashboard/api/academy/')) return safe(() => academyApi(request, env, url, path)).then((r) => (r instanceof Response ? r : json(r, 500)));
 
   if (path === '/dashboard/api/data') {
     const [sites, tr, pol, cb, hqd] = await Promise.all([safe(health), safe(() => traffic(env)), safe(() => policemai(env)), safe(() => chainbud(env)), safe(() => hq(env))]);
@@ -443,7 +493,7 @@ input[type=number]{width:96px}input[type=text]{min-width:160px}
 footer{margin-top:40px;color:var(--mu);font-size:11px;text-align:center}
 </style></head><body><div class="wrap">
 <header><div class="brand"><img src="/t4-logo.png" alt="T4"><div><b>T4 HQ</b><span>Komuta merkezi · yigitemreturkkan.com</span></div></div>
-<div class="tools"><span class="tabs"><button id="t-gen" class="on" onclick="tab('gen')">Genel</button><button id="t-pro" onclick="tab('pro')">Produstra</button></span><span id="at"></span><button onclick="load()">Yenile</button></div></header>
+<div class="tools"><span class="tabs"><button id="t-gen" class="on" onclick="tab('gen')">Genel</button><button id="t-pro" onclick="tab('pro')">Produstra</button><button id="t-aca" onclick="tab('aca')">Academy</button></span><span id="at"></span><button onclick="load()">Yenile</button></div></header>
 <div id="v-gen">
 <div class="kpis" id="kpis"></div>
 <h2>Siteler</h2><div class="grid" id="sites"></div>
@@ -456,6 +506,7 @@ footer{margin-top:40px;color:var(--mu);font-size:11px;text-align:center}
 <h2>Projeler · git durumu</h2><div class="grid" id="projects"></div>
 </div>
 <div id="v-pro" hidden><div id="pro"><div class="mu">Yükleniyor…</div></div></div>
+<div id="v-aca" hidden><div id="aca"><div class="mu">Yükleniyor…</div></div></div>
 <footer>T4 Group · veriler Cloudflare, Supabase ve Google Analytics'ten canlı çekilir</footer>
 <script>
 const $=(i)=>document.getElementById(i);
@@ -517,10 +568,38 @@ const MON=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','
 const mlab=(k)=>MON[Number(k.slice(5,7))-1]+' '+k.slice(2,4);
 let PRO=null,PER='month';
 function tab(n){
-  $('v-gen').hidden=n!=='gen';$('v-pro').hidden=n!=='pro';
-  $('t-gen').className=n==='gen'?'on':'';$('t-pro').className=n==='pro'?'on':'';
+  $('v-gen').hidden=n!=='gen';$('v-pro').hidden=n!=='pro';$('v-aca').hidden=n!=='aca';
+  $('t-gen').className=n==='gen'?'on':'';$('t-pro').className=n==='pro'?'on':'';$('t-aca').className=n==='aca'?'on':'';
   if(n==='pro'&&!PRO)loadPro();
+  if(n==='aca')loadAca();
 }
+let ACA=null;
+async function loadAca(){
+  const r=await fetch('/dashboard/api/academy',{cache:'no-store'});
+  if(r.status===401){location.reload();return}
+  const d=await r.json();
+  if(d.error){$('aca').innerHTML='<div class="err">'+esc(d.error)+'</div>';return}
+  ACA=d;renderAca();
+}
+const link=(v)=>{if(!v)return '';const u=/^https?:/i.test(v)?v:'https://'+v;return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(v)+'</a>'};
+function renderAca(){
+  const rows=ACA.rows,week=Date.now()-7*864e5;
+  let h='<div class="kpis">'+kpi('Toplam başvuru',rows.length)+kpi('Son 7 gün',rows.filter(a=>new Date(a.created_at)>week).length)+kpi('Bakılmadı',rows.filter(a=>a.durum==='yeni').length)+'</div><h2>Başvurular</h2>';
+  h+=rows.map((a,i)=>'<div class="card" style="margin-bottom:12px"><div class="row" style="margin:0;flex-wrap:wrap"><span><b>'+esc(a.ad+' '+a.soyad)+'</b><span class="pill b">'+esc(a.program)+'</span></span><span class="mu">'+new Date(a.created_at).toLocaleDateString('tr-TR')+'</span></div>'+
+    '<div class="mu">'+esc([a.universite,a.bolum,a.sinif].filter(Boolean).join(' · '))+(a.sigorta?' · sigorta: '+esc(a.sigorta):'')+'</div>'+
+    '<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a href="mailto:'+esc(a.email)+'">'+esc(a.email)+'</a><a href="tel:'+esc(a.telefon)+'">'+esc(a.telefon)+'</a>'+link(a.linkedin)+link(a.portfolyo)+(a.cv_path?'<a href="/dashboard/api/academy/cv?id='+esc(a.id)+'">CV indir</a>':'<span class="mu">CV yok</span>')+'</div>'+
+    (a.tanitim?'<details><summary>Tanıtım yazısı</summary><div class="note">'+esc(a.tanitim)+'</div></details>':'')+
+    '<div class="form" style="margin-top:10px"><select onchange="acaSet('+i+',&quot;durum&quot;,this.value)">'+ACA.states.map(x=>'<option'+(x===a.durum?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select><input type="text" placeholder="Not" value="'+esc(a.note||'')+'" onchange="acaSet('+i+',&quot;note&quot;,this.value)"><button onclick="acaDel('+i+',this)">Sil</button></div></div>').join('')||'<div class="mu">Henüz başvuru yok</div>';
+  $('aca').innerHTML=h;
+}
+async function acaPost(p,b){
+  const r=await fetch('/dashboard/api/academy/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  if(r.status===401){location.reload();return false}
+  if(!r.ok)alert('Kaydedilemedi');
+  return r.ok;
+}
+async function acaSet(i,k,v){const a=ACA.rows[i],b={id:a.id};b[k]=v;if(await acaPost('update',b)){a[k]=v;renderAca()}}
+async function acaDel(i,b){if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Emin misin?';return}if(await acaPost('delete',{id:ACA.rows[i].id})){ACA.rows.splice(i,1);renderAca()}}
 async function loadPro(){
   const r=await fetch('/dashboard/api/produstra',{cache:'no-store'});
   if(r.status===401){location.reload();return}
