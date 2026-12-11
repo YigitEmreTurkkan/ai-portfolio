@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bit Pazarı: Antika Avcısı - Gizlilik Politikası / Privacy Policy</title>
+<meta name="robots" content="index,follow">
+<style>
+body{margin:0;background:#f4ecd8;color:#2b2118;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:.2em 0}h2{font-size:19px;margin:1.6em 0 .3em;color:#6b3f1d}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+button{border:1px solid #6b3f1d;background:#fff8e6;color:#6b3f1d;padding:8px 16px;border-radius:8px;font-size:15px;cursor:pointer}
+button.on{background:#6b3f1d;color:#fff}
+.lang{display:none}.lang.on{display:block}
+small{color:#7a6a58}a{color:#6b3f1d}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs">
+<button id="b-tr" class="on" onclick="sw('tr')">Türkçe</button>
+<button id="b-en" onclick="sw('en')">English</button>
+</div>
+
+<div id="tr" class="lang on">
+<h1>Bit Pazarı: Antika Avcısı – Gizlilik Politikası</h1>
+<small>Son güncelleme: 11 Aralık 2026</small>
+<h2>Özet</h2>
+<p>Bit Pazarı, Yiğit Emre Türkkan tarafından geliştirilen çevrimdışı bir antika ticaret simülasyonudur. Uygulama <b>sizden kişisel veri toplamaz</b>, hesap gerektirmez, reklam göstermez ve üçüncü taraf analiz ya da izleme araçları kullanmaz.</p>
+<h2>Cihazınızda saklanan veriler</h2>
+<p>Oyun ilerlemeniz (gün, para, envanter, itibar) ve ayarlarınız (dil, titreşim, hareket azaltma) yalnızca cihazınızda saklanır. Hiçbir sunucuya gönderilmez. Ayarlar menüsündeki "İlerlemeyi sıfırla" ile silebilir ya da uygulamayı kaldırarak tüm verileri kaldırabilirsiniz.</p>
+<h2>Paylaşım</h2>
+<p>Hiçbir veri üçüncü taraflarla paylaşılmaz, satılmaz veya aktarılmaz; çünkü toplanan bir veri yoktur.</p>
+<h2>Çocuklar</h2>
+<p>Uygulama kişisel veri toplamadığından çocukların verilerini de toplamaz. Oyunda gerçek parayla satın alma veya gerçek para kumarı yoktur.</p>
+<h2>Gelecekteki değişiklikler</h2>
+<p>İleride reklam veya satın alma eklenirse bu politika önceden güncellenir ve gerekli izinler uygulama içinde istenir.</p>
+<h2>İletişim</h2>
+<p><a href="mailto:hi@yigitemreturkkan.com">hi@yigitemreturkkan.com</a></p>
+</div>
+
+<div id="en" class="lang">
+<h1>Flea Market: Antique Hunter – Privacy Policy</h1>
+<small>Last updated: 11 December 2026</small>
+<h2>Summary</h2>
+<p>Bit Pazarı (Flea Market: Antique Hunter) is an offline antique-trading simulation developed by Yiğit Emre Türkkan. The app <b>does not collect personal data</b>, requires no account, shows no ads and uses no third-party analytics or tracking.</p>
+<h2>Data stored on your device</h2>
+<p>Your game progress (day, money, inventory, reputation) and settings (language, haptics, reduced motion) are stored only on your device and are never sent to any server. You can erase them with "Reset progress" in Settings, or by uninstalling the app.</p>
+<h2>Sharing</h2>
+<p>No data is shared, sold or transferred to third parties, because none is collected.</p>
+<h2>Children</h2>
+<p>Since the app collects no personal data, it collects none from children either. The game has no real-money purchases and no real-money gambling.</p>
+<h2>Future changes</h2>
+<p>If ads or purchases are added later, this policy will be updated beforehand and any required consent will be requested in the app.</p>
+<h2>Contact</h2>
+<p><a href="mailto:hi@yigitemreturkkan.com">hi@yigitemreturkkan.com</a></p>
+</div>
+</main>
+<script>
+function sw(l){['tr','en'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===l);document.getElementById('b-'+x).classList.toggle('on',x===l)})}
+if((navigator.language||'').toLowerCase().indexOf('tr')!==0)sw('en');
+</script>
+</body>
+</html>
