@@ -41,7 +41,7 @@ h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04;font-weight:900;letter-spac
 .btn.l:hover{border-color:#fff;background:#fff;color:#000}
 .btn.d{background:var(--black);border-color:var(--black)}
 .btn.d:hover{background:#fff;color:var(--black)}
-.hr{background:#222 url(dukkan.jpg) 30% 90%/cover no-repeat;position:relative}
+.hr{background:#222 url(dukkan.jpg) 78% center/cover no-repeat;position:relative}
 .hr span{position:absolute;right:20px;bottom:18px;background:rgba(14,14,16,.82);color:#fff;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;font-weight:600}
 /* sections */
 section{padding:84px 0}
@@ -106,13 +106,13 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#16161a;border-top:2px solid #2a2a30;z-index:5}
 .road:before{content:"";position:absolute;left:0;right:0;top:50px;height:3px;background:repeating-linear-gradient(90deg,#55555d 0 34px,transparent 34px 70px);animation:dash .5s linear infinite}
 @keyframes dash{to{background-position:-70px 0}}
-.rider{position:absolute;bottom:20px;left:0;width:230px;animation:ride 6.5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.rider{position:absolute;bottom:20px;left:0;width:300px;animation:ride 6.5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
 @keyframes ride{0%{transform:translateX(-260px)}100%{transform:translateX(calc(100vw + 60px))}}
 .rider svg{width:100%;display:block;animation:bob .35s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-2px)}}
 .wh{transform-box:fill-box;transform-origin:center;animation:spin .35s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.rider .sl{position:absolute;right:100%;top:30px;width:150px;height:60px}
+.rider .sl{position:absolute;right:100%;top:46px;width:150px;height:60px}
 .rider .sl i{position:absolute;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));border-radius:2px;animation:sl .5s linear infinite}
 .rider .sl i:nth-child(1){top:6px;width:110px}
 .rider .sl i:nth-child(2){top:24px;width:150px;animation-delay:.15s}
@@ -147,7 +147,30 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="btns"><a class="btn" href="#parca">Parça Sor</a><a class="btn l" href="#randevu">Randevu Al</a></div>
  </div>
  <div class="hr"><span>Motosan · Dükkânımız</span></div>
- <div class="road"><div class="rider"><div class="sl"><i></i><i></i><i></i></div><svg viewBox="0 0 220 110" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="wh"><circle cx="40" cy="82" r="22"/><circle cx="40" cy="82" r="5" fill="#d81e2b" stroke="none"/><path d="M40 60v44M18 82h44M24 66l32 32M56 66 24 98" stroke-width="2" stroke="#9a9aa3"/></g><g class="wh"><circle cx="180" cy="82" r="22"/><circle cx="180" cy="82" r="5" fill="#d81e2b" stroke="none"/><path d="M180 60v44M158 82h44M164 66l32 32M196 66l-32 32" stroke-width="2" stroke="#9a9aa3"/></g><path d="M40 82 78 52h44l30 12 28 18M152 38l28 44M72 50h46" stroke="#d81e2b"/><path d="M146 36l14-4M92 46l26-26"/><circle cx="130" cy="12" r="9" fill="#0e0e10"/><path d="M118 20l30 18M96 48l18 18 6 16"/></svg></div></div>
+ <div class="road"><div class="rider"><div class="sl"><i></i><i></i><i></i></div><svg viewBox="0 0 310 150" stroke-linecap="round" stroke-linejoin="round">
+<g class="wh"><circle cx="62" cy="105" r="33" fill="#15151a" stroke="#4a4a52" stroke-width="9"/><circle cx="62" cy="105" r="24" fill="none" stroke="#c9c9d0" stroke-width="3"/><g stroke="#8a8a94" stroke-width="2.2"><path d="M62 82v46M39 105h46M46 89l32 32M78 89l-32 32"/></g><circle cx="62" cy="105" r="6" fill="#d81e2b"/></g><g class="wh"><circle cx="246" cy="105" r="33" fill="#15151a" stroke="#4a4a52" stroke-width="9"/><circle cx="246" cy="105" r="24" fill="none" stroke="#c9c9d0" stroke-width="3"/><g stroke="#8a8a94" stroke-width="2.2"><path d="M246 82v46M223 105h46M230 89l32 32M262 89l-32 32"/></g><circle cx="246" cy="105" r="6" fill="#d81e2b"/></g>
+<path d="M48 112 130 118 126 124 46 119z" fill="#9a9aa3"/>
+<path d="M62 105 120 100" stroke="#2b2b30" stroke-width="9" fill="none"/>
+<path d="M104 90 168 88 176 116 112 122z" fill="#2f2f36" stroke="#55555d" stroke-width="2"/>
+<path d="M128 96h30M128 104h30" stroke="#55555d" stroke-width="2"/>
+<path d="M120 66C138 52 170 54 190 68L182 84 124 86z" fill="#d81e2b"/>
+<path d="M66 72 92 66 100 76 70 84z" fill="#d81e2b"/>
+<path d="M70 70C86 62 112 62 126 68L122 78 68 82z" fill="#0b0b0d" stroke="#2b2b30" stroke-width="2"/>
+<path d="M204 56 242 102" stroke="#d3d3da" stroke-width="7" fill="none"/>
+<path d="M200 54 216 52 216 68 204 68z" fill="#fff"/>
+<path d="M206 56 188 36 206 50z" fill="rgba(180,200,255,.45)"/>
+<path d="M196 50 176 46" stroke="#111" stroke-width="5" fill="none"/>
+<path d="M224 82C240 70 256 80 258 90L226 90z" fill="#d81e2b"/>
+<path d="M240 108 246 105" stroke="#fff" stroke-width="1"/>
+<path d="M98 70 118 34 144 40 130 76z" fill="#e8e8ee"/>
+<path d="M102 70 142 82" stroke="#4b5563" stroke-width="14" fill="none"/>
+<path d="M142 82 130 112" stroke="#4b5563" stroke-width="12" fill="none"/>
+<path d="M126 112 144 116" stroke="#0b0b0d" stroke-width="8" fill="none"/>
+<path d="M136 42 180 52" stroke="#e8e8ee" stroke-width="10" fill="none"/>
+<circle cx="182" cy="52" r="6" fill="#0b0b0d"/>
+<circle cx="142" cy="24" r="15" fill="#d81e2b"/>
+<path d="M142 18h16v10h-16z" fill="#0b0b0d" opacity=".9"/>
+</svg></div></div>
 </div>
 
 <section id="urunler"><div class="w">
