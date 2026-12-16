@@ -100,9 +100,39 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .wa svg{width:30px;height:30px;fill:#fff}
 @media(max-width:960px){.hero{grid-template-columns:1fr}.hr{min-height:300px}.hl{padding:56px 28px}.hl:after{display:none}nav{display:none}.cats{grid-template-columns:repeat(2,1fr)}.cat{border-bottom:1px solid var(--g2)}.sg{grid-template-columns:1fr 1fr}.why,.two,.ct{grid-template-columns:1fr}.logo{border:0}.nav{justify-content:space-between}}
 @media(max-width:520px){.sg{grid-template-columns:1fr}.row{grid-template-columns:1fr}section{padding:60px 0}}
+
+/* hareket */
+.hero{position:relative;overflow:hidden;padding-bottom:70px}
+.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#16161a;border-top:2px solid #2a2a30;z-index:5;overflow:hidden}
+.road:before{content:"";position:absolute;left:0;right:0;top:50px;height:3px;background:repeating-linear-gradient(90deg,#55555d 0 34px,transparent 34px 70px);animation:dash .5s linear infinite}
+@keyframes dash{to{background-position:-70px 0}}
+.rider{position:absolute;bottom:14px;left:0;width:200px;animation:ride 6.5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes ride{0%{transform:translateX(-260px)}100%{transform:translateX(calc(100vw + 60px))}}
+.rider svg{width:100%;display:block;animation:bob .35s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin .35s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rider .sl{position:absolute;right:100%;top:30px;width:150px;height:60px}
+.rider .sl i{position:absolute;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));border-radius:2px;animation:sl .5s linear infinite}
+.rider .sl i:nth-child(1){top:6px;width:110px}
+.rider .sl i:nth-child(2){top:24px;width:150px;animation-delay:.15s}
+.rider .sl i:nth-child(3){top:42px;width:90px;animation-delay:.3s}
+@keyframes sl{0%{opacity:0;transform:translateX(30px)}40%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
+.hl>*{animation:up .8s both}
+.hl>*:nth-child(2){animation-delay:.12s}.hl>*:nth-child(3){animation-delay:.24s}.hl>*:nth-child(4){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hr{animation:zoom 14s ease-out both}
+@keyframes zoom{from{background-size:112%}to{background-size:100%}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+.cats .cat:nth-child(2),.sg div:nth-child(2),.why>div:nth-child(2){transition-delay:.08s}
+.cat svg{transition:transform .3s}.cat:hover svg{transform:translateY(-6px) scale(1.06)}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:100}
+@media(prefers-reduced-motion:reduce){.rider,.wh,.road:before,.hl>*,.hr,.rider svg,.sl i{animation:none!important}.rv{opacity:1;transform:none}.rider{left:60%}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 <header><div class="w nav">
  <a class="logo" href="#"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9 7.5 6H5M15 9l1.5-3H19"/></svg></div><div><b>MOTOSAN</b><small>YEDEK PARÇA VE AKSESUAR</small></div></a>
  <nav><a href="#urunler">Ürünler</a><a href="#markalar">Markalar</a><a href="#bakim">Bakım ve Onarım</a><a href="#randevu">Randevu</a><a href="#iletisim">İletişim</a></nav>
@@ -117,6 +147,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="btns"><a class="btn" href="#parca">Parça Sor</a><a class="btn l" href="#randevu">Randevu Al</a></div>
  </div>
  <div class="hr"><span>Motosan · Dükkânımız</span></div>
+ <div class="road"><div class="rider"><div class="sl"><i></i><i></i><i></i></div><svg viewBox="0 0 220 110" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="wh"><circle cx="40" cy="82" r="22"/><circle cx="40" cy="82" r="5" fill="#d81e2b" stroke="none"/><path d="M40 60v44M18 82h44M24 66l32 32M56 66 24 98" stroke-width="2" stroke="#9a9aa3"/></g><g class="wh"><circle cx="180" cy="82" r="22"/><circle cx="180" cy="82" r="5" fill="#d81e2b" stroke="none"/><path d="M180 60v44M158 82h44M164 66l32 32M196 66l-32 32" stroke-width="2" stroke="#9a9aa3"/></g><path d="M40 82 78 52h44l30 12 28 18M152 38l28 44M72 50h46" stroke="#d81e2b"/><path d="M146 36l14-4M92 46l26-26"/><circle cx="130" cy="12" r="9" fill="#0e0e10"/><path d="M118 20l30 18M96 48l18 18 6 16"/></svg></div></div>
 </div>
 
 <section id="urunler"><div class="w">
@@ -192,6 +223,11 @@ const N='905531707676';
 function go(t){window.open('https://wa.me/'+N+'?text='+encodeURIComponent(t),'_blank')}
 function sor(){go('Merhaba, parça sormak istiyorum.\nMarka: '+(marka.value||'-')+'\nModel/yıl: '+(model.value||'-')+'\nParça: '+(parcaAd.value||'-'))}
 function rdv(e){e.preventDefault();go('Randevu talebi\nAd: '+ad.value+'\nPlaka: '+(plaka.value||'-')+'\nMotor: '+mm.value+'\nTarih: '+(tarih.value||'-')+'\nİşlem: '+islem.value+'\nNot: '+(document.getElementById('not').value||'-'));return false}
+
+document.querySelectorAll(".hd,.cat,.sg div,.why>div,.box,.ct>*,.brands span").forEach(e=>e.classList.add("rv"));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
 </script>
 </body>
 </html>
