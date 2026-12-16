@@ -103,10 +103,10 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* hareket */
 .hero{position:relative;overflow:hidden;padding-bottom:70px}
-.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#16161a;border-top:2px solid #2a2a30;z-index:5;overflow:hidden}
+.road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#16161a;border-top:2px solid #2a2a30;z-index:5}
 .road:before{content:"";position:absolute;left:0;right:0;top:50px;height:3px;background:repeating-linear-gradient(90deg,#55555d 0 34px,transparent 34px 70px);animation:dash .5s linear infinite}
 @keyframes dash{to{background-position:-70px 0}}
-.rider{position:absolute;bottom:14px;left:0;width:200px;animation:ride 6.5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.rider{position:absolute;bottom:20px;left:0;width:230px;animation:ride 6.5s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
 @keyframes ride{0%{transform:translateX(-260px)}100%{transform:translateX(calc(100vw + 60px))}}
 .rider svg{width:100%;display:block;animation:bob .35s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-2px)}}
