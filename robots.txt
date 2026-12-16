@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /motosan
+Disallow: /ard-motosiklet
+Disallow: /yeni-cikma-yedek-parca
 
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
