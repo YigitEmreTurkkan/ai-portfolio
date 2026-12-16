@@ -154,9 +154,11 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  .eyebrow{font-size:11px;letter-spacing:2.4px;margin-bottom:14px}
  h1{font-size:clamp(32px,9.2vw,46px);letter-spacing:-1px}
  .hl p{font-size:16px;margin:16px 0 24px}
- .road{height:64px}
- .rider{width:200px;bottom:16px}
- .rider .sl{top:30px}
+ .hero{padding-bottom:0}
+ .road{position:relative;order:-1;height:78px;bottom:auto;border-top:0;border-bottom:2px solid #2a2a30}
+ .road:before{top:62px}
+ .rider{width:190px;bottom:20px}
+ .rider .sl{top:28px;width:90px}
  @keyframes ride{0%{transform:translateX(-240px)}100%{transform:translateX(calc(100vw + 40px))}}
  section{padding:56px 0}
  .w{padding:0 20px}
