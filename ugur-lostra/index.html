@@ -183,6 +183,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  .cat h3{font-size:12px;letter-spacing:1px}
 }
 @media(hover:none){.cat:hover{background:none}.cat:hover:after{display:none}.cat:hover svg{transform:none}.btn:hover{background:var(--red);color:#fff}.btn.l:hover{background:transparent;color:#fff;border-color:#55555d}.btn.d:hover{background:var(--black);color:#fff}}
+.mvsp{width:120px}.mvg{width:70px;bottom:8px}.mvh{width:90px;bottom:8px}.mvpw{width:110px;bottom:10px}
+.bb{animation:bub 4s ease-in infinite;transform-box:fill-box}.b2{animation-delay:1s}.b3{animation-delay:2s}.b4{animation-delay:3s}@keyframes bub{0%{opacity:0;transform:translateY(20px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-60px)}}
+.dr{animation:drip 1.6s ease-in infinite;transform-box:fill-box}.d2{animation-delay:.4s}.d3{animation-delay:.8s}.d4{animation-delay:1.2s}@keyframes drip{0%{opacity:0;transform:translateY(-10px)}20%{opacity:1}100%{opacity:0;transform:translateY(130px)}}
+.gear2{animation:spin 5s linear infinite reverse;transform-box:fill-box;transform-origin:center}.wr{transform-box:fill-box;animation:wrg 1.2s ease-in-out infinite alternate;transform-origin:left center}@keyframes wrg{to{transform:translate(300px,170px) rotate(-20deg)}}
+.gl2{animation:gl 1.6s ease-in-out infinite alternate}.sweep{animation:swp 2.2s linear infinite}@keyframes swp{from{transform:translateX(-60px)}to{transform:translateX(300px)}}
+.pawbig{animation:pb 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes pb{to{transform:scale(1.06) rotate(4deg)}}
+.pw1,.pw2,.pw3,.pwk{animation:pwf 2.4s ease-in-out infinite}.pw2{animation-delay:.6s}.pw3{animation-delay:1.2s}.k2{animation-delay:.5s}.k3{animation-delay:1s}@keyframes pwf{0%,100%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bb,.dr,.gear2,.wr,.gl2,.sweep,.pawbig,.pw1,.pw2,.pw3,.pwk{animation:none!important}}
 
 .hr{background:radial-gradient(circle at 55% 45%,#26262c,#0e0e10 70%);animation:none;display:grid;place-items:center;overflow:hidden}
 .hr .big{width:min(92%,640px);height:auto;}

@@ -8,5 +8,10 @@ Disallow: /umraniye-egzoz
 Disallow: /mehmet-arif-kuafor
 Disallow: /papel-bilisim
 Disallow: /ugur-lostra
+Disallow: /sadakat-oto-yikama
+Disallow: /master-oto-servis
+Disallow: /asmira-guzellik
+Disallow: /pak-hali-yikama
+Disallow: /dost-petshop
 
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
