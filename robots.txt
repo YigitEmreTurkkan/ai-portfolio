@@ -31,4 +31,9 @@ Disallow: /yeni-nesil-hali-koltuk
 Disallow: /pamuk-pet-shop
 Disallow: /gorkem-tekstil-baski
 Disallow: /perpa-depo-teknoloji
+Disallow: /cerkez-hali-yikama
+Disallow: /emre-sahin-kuafor
+Disallow: /seziner-oto-yikama
+Disallow: /pet-heaven
+Disallow: /ozel-hedef-dis
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
