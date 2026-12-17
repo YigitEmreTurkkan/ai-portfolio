@@ -18,4 +18,18 @@ Disallow: /adapetshop
 Disallow: /pixel-baski
 Disallow: /pinar-temizlik
 
+Disallow: /kafkas-oto-servis
+Disallow: /onayli-oto-servis
+Disallow: /oto-sen-arac-bakim
+Disallow: /sebat-oto-kuafor
+Disallow: /comert-oto-yikama
+Disallow: /akay-oto-yikama
+Disallow: /fight-barber
+Disallow: /gulcan-coskun-beauty
+Disallow: /busra-hali-koltuk-yikama
+Disallow: /papatya-hali-yikama
+Disallow: /yeni-nesil-hali-koltuk
+Disallow: /pamuk-pet-shop
+Disallow: /gorkem-tekstil-baski
+Disallow: /perpa-depo-teknoloji
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
