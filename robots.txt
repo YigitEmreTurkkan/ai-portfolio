@@ -17,7 +17,6 @@ Disallow: /ugur-bulut-kuafor
 Disallow: /adapetshop
 Disallow: /pixel-baski
 Disallow: /pinar-temizlik
-
 Disallow: /kafkas-oto-servis
 Disallow: /onayli-oto-servis
 Disallow: /oto-sen-arac-bakim
