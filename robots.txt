@@ -13,5 +13,9 @@ Disallow: /master-oto-servis
 Disallow: /asmira-guzellik
 Disallow: /pak-hali-yikama
 Disallow: /dost-petshop
+Disallow: /ugur-bulut-kuafor
+Disallow: /adapetshop
+Disallow: /pixel-baski
+Disallow: /pinar-temizlik
 
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
