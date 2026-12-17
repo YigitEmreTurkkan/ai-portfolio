@@ -4,5 +4,9 @@ Disallow: /dashboard
 Disallow: /motosan
 Disallow: /ard-motosiklet
 Disallow: /yeni-cikma-yedek-parca
+Disallow: /umraniye-egzoz
+Disallow: /mehmet-arif-kuafor
+Disallow: /papel-bilisim
+Disallow: /ugur-lostra
 
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
