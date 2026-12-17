@@ -36,4 +36,5 @@ Disallow: /emre-sahin-kuafor
 Disallow: /seziner-oto-yikama
 Disallow: /pet-heaven
 Disallow: /ozel-hedef-dis
+Disallow: /apple-test
 Sitemap: https://yigitemreturkkan.com/sitemap.xml
