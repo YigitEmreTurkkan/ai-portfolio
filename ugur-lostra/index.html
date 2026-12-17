@@ -191,6 +191,12 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .pawbig{animation:pb 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes pb{to{transform:scale(1.06) rotate(4deg)}}
 .pw1,.pw2,.pw3,.pwk{animation:pwf 2.4s ease-in-out infinite}.pw2{animation-delay:.6s}.pw3{animation-delay:1.2s}.k2{animation-delay:.5s}.k3{animation-delay:1s}@keyframes pwf{0%,100%{opacity:.15}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.bb,.dr,.gear2,.wr,.gl2,.sweep,.pawbig,.pw1,.pw2,.pw3,.pwk{animation:none!important}}
+.mvpg{width:80px;bottom:8px}.mvbl{width:100px;bottom:8px}
+.pap{animation:pp 2.4s ease-in-out infinite alternate}@keyframes pp{from{transform:translateY(40px)}to{transform:translateY(-20px)}}
+.led{animation:glw 1s ease-in-out infinite alternate}.dot{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.dot.d2{animation-delay:.5s}.dot.d3{animation-delay:1s}
+.spr path{animation:spr 1.2s ease-out infinite;opacity:0}.spr path:nth-child(2){animation-delay:.2s}.spr path:nth-child(3){animation-delay:.4s}@keyframes spr{0%{opacity:1;transform:translateX(-6px)}100%{opacity:0;transform:translateX(26px)}}
+.pg{animation:pgd 2s ease-in-out infinite alternate}@keyframes pgd{from{transform:translateY(6px)}to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.pap,.led,.dot,.spr path,.pg{animation:none!important}}
 
 .hr{background:radial-gradient(circle at 55% 45%,#26262c,#0e0e10 70%);animation:none;display:grid;place-items:center;overflow:hidden}
 .hr .big{width:min(92%,640px);height:auto;}
@@ -225,13 +231,84 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .two .box .btns{margin-top:20px}
 @media(max-width:960px){.logo b{font-size:15px;letter-spacing:1px;white-space:nowrap}.logo small{font-size:7.5px;letter-spacing:1.6px;white-space:nowrap}.mark{flex:none}.hr .big{width:86%}.hr{min-height:220px}.mvcar{width:170px}.mvsc{width:100px}.road .ln{top:58px}.road .ln.pipe{top:54px}}
 @media(prefers-reduced-motion:reduce){.mv,.pf,.glow,.gasl,.wv path,.pole,.bl1,.bl2,.h,.cir path,.scan,.gear,.chip,.brush,.shine,.bswing,.sp,.road .ln,.road .ln:after{animation:none!important}.mv{left:55%}}
+/* APPLE */
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#f5f5f7}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--ink);letter-spacing:-.011em;background:#fff}
+header{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav{height:52px;gap:24px}
+.logo{border:0;padding-right:0;gap:10px}
+.mark{width:28px;height:28px;border-radius:8px}
+.mark svg{width:22px;height:17px}
+.logo b{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo small{font-size:8.5px;letter-spacing:.14em;font-weight:500;color:var(--mut);white-space:nowrap}
+nav{justify-content:center;gap:30px}
+nav a{font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;padding:0;border:0;color:#424245}
+nav a:hover{border:0;color:#000}
+.tel{font-size:13px;font-weight:500;letter-spacing:0}
+.tel svg{width:15px;height:15px}
+.hero{display:flex;flex-direction:column;align-items:center;background:#fff;color:var(--ink);min-height:0;padding:76px 0 0;text-align:center;overflow:hidden}
+.hl{padding:0 24px;align-items:center;display:flex;flex-direction:column;justify-content:flex-start}
+.hl:after{display:none}
+.eyebrow{color:var(--red);font-size:19px;letter-spacing:-.01em;text-transform:none;font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(42px,8vw,88px);line-height:1.03;font-weight:700;letter-spacing:-.045em;text-transform:none;max-width:980px}
+.hl p{color:var(--mut);font-size:clamp(18px,2.2vw,24px);max-width:620px;margin:20px auto 30px;line-height:1.4;font-weight:400}
+.btns{justify-content:center}
+.btn{border-radius:980px;text-transform:none;letter-spacing:0;font-size:17px;font-weight:400;padding:12px 26px;border:1px solid var(--red)}
+.btn:hover{background:var(--red);color:#fff;filter:brightness(1.1)}
+.btn.l{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.l:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.d{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.d:hover{background:#000;color:#fff}
+.hr{margin:56px 20px 0;width:calc(100% - 40px);max-width:1100px;border-radius:32px 32px 0 0;background:radial-gradient(ellipse at 50% 25%,#34343b 0,#101013 62%,#08080a 100%);min-height:380px;display:grid;place-items:center;overflow:hidden;animation:none}
+.road{position:relative;left:auto;right:auto;bottom:auto;width:calc(100% - 40px);max-width:1100px;border-radius:0 0 32px 32px;overflow:hidden!important;background:#08080a;border-top:0}
+.hero{padding-bottom:0}
+section{padding:110px 0}
+.hd{display:block;text-align:center;margin-bottom:60px}
+.hd h2{font-size:clamp(32px,5.2vw,56px);font-weight:700;text-transform:none;letter-spacing:-.04em;line-height:1.06}
+.hd h2:after{display:none}
+.hd p{margin:16px auto 0;max-width:620px;font-size:20px;color:var(--mut);line-height:1.4}
+.hd p b{display:block;margin-top:10px;font-size:15px;color:var(--ink);font-weight:600}
+.cats{border:0;gap:16px;grid-template-columns:repeat(4,1fr)}
+.cat{background:var(--bg);border:0!important;border-radius:26px;padding:40px 22px 32px;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.cat:hover{background:#ececf1;transform:scale(1.025)}
+.cat:hover:after{display:none}
+.cat svg{stroke:var(--red);width:54px;height:54px;stroke-width:1.6}
+.cat h3{font-size:20px;text-transform:none;letter-spacing:-.02em;font-weight:600}
+.cat p{font-size:15.5px;margin-top:8px}
+.svc{background:#000;color:#f5f5f7}
+.svc .hd p{color:#a1a1a6}
+.sg{gap:16px;background:transparent;border:0}
+.sg div{background:#1d1d1f;border-radius:26px;padding:36px 28px}
+.sg div:hover{background:#2a2a2d}
+.sg i{font-size:17px;letter-spacing:0;color:var(--red)}
+.sg h3{text-transform:none;font-size:23px;font-weight:600;letter-spacing:-.025em}
+.sg p{font-size:16px;color:#a1a1a6}
+.svc .btns{margin-top:48px}
+.why{text-align:center;gap:48px}
+.why b{font-size:76px;font-weight:700;color:var(--red);letter-spacing:-.04em;opacity:.95}
+.why h3{text-transform:none;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.why p{font-size:17px}
+.gr{background:var(--bg)}
+.box{border:0;border-radius:30px;padding:44px}
+.box h3{text-transform:none;font-size:26px;font-weight:600;letter-spacing:-.025em}
+.box>p{font-size:16px}
+.box input,.box select,.box textarea{border-radius:14px;border:1px solid #d2d2d7;padding:16px;font-size:17px;background:#fff}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(0,113,227,.0)}
+.box dl dt{text-transform:none;letter-spacing:0;font-size:13px;color:var(--mut);font-weight:500}
+.box dl dd{font-size:19px}
+.box dl dd.big{font-size:32px;font-weight:700;letter-spacing:-.03em}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid #d2d2d7}
+.wa{border-radius:50%}
+.prog{height:2px}
+@media(max-width:960px){.hero{padding-top:44px}.hr{margin-top:36px;min-height:260px;border-radius:24px 24px 0 0}.road{border-radius:0 0 24px 24px}.cats{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 1fr}section{padding:72px 0}.box{padding:30px}}
+@media(max-width:520px){.sg{grid-template-columns:1fr}.cat{padding:30px 14px 24px}.cat h3{font-size:17px}.hd p{font-size:17px}}
 </style></head><body>
 <div class="prog" id="prog"></div>
 <header><div class="w nav"><a class="logo" href="#"><div class="mark"><svg viewBox="0 0 48 48"><path d="M6 30c0-8 4-12 8-12l8-2c3 5 8 7 14 8l8 2c3 1 4 3 4 6v4H6z"/><path d="M6 36h40"/></svg></div><div><b>UĞUR LOSTRA</b><small>PERPA · AYAKKABI BAKIM</small></div></a>
 <nav id="menu"><a href="#hizmet">Hizmetler</a><a href="#surec">Süreç</a><a href="#randevu">Randevu</a><a href="#iletisim">İletişim</a></nav>
 <a class="tel" href="tel:+905321633232"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg><b>0532 163 32 32</b></a>
 <button class="burger" id="bg" aria-label="Menü"><i></i><i></i><i></i></button></div></header>
-<div class="hero"><div class="hl"><div class="eyebrow">Boya · Cila · Bakım</div><h1>Ayakkabınız<br>ilk günkü gibi<br>parlasın.</h1><p>Boyama, cilalama ve deri bakımı. İş arasında uğrayın, ayakkabınız hazır olsun.</p><div class="btns"><a class="btn" href="#randevu">Bilgi / randevu iste</a><a class="btn l" href="https://wa.me/905321633232" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div></div>
+<div class="hero"><div class="hl"><div class="eyebrow">Boya · Cila · Bakım</div><h1>Ayakkabınız ilk günkü gibi parlasın.</h1><p>Boyama, cilalama ve deri bakımı. İş arasında uğrayın, ayakkabınız hazır olsun.</p><div class="btns"><a class="btn" href="#randevu">Bilgi / randevu iste</a><a class="btn l" href="https://wa.me/905321633232" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div></div>
 <div class="hr"><svg viewBox="0 0 420 240" class="big"><g transform="translate(40 70)"><path d="M0 90Q0 40 40 32L120 24Q146 54 200 64L310 76Q340 80 340 108V128H0Z" fill="#2a1a10"/><path d="M0 90Q0 40 40 32L120 24Q146 54 200 64L310 76Q340 80 340 108V110H0Z" fill="#7a4524"/><path d="M50 40Q80 76 200 66" stroke="#b97a42" stroke-width="3" fill="none"/><rect x="0" y="128" width="340" height="16" fill="#120b06"/><ellipse class="shine" cx="130" cy="62" rx="40" ry="9" fill="#fff"/></g><g class="brush"><rect x="0" y="0" width="100" height="30" rx="12" fill="#c8964a"/><rect x="6" y="30" width="88" height="14" fill="#efe2c4"/><path d="M12 44v10M26 44v10M40 44v10M54 44v10M68 44v10M82 44v10" stroke="#efe2c4" stroke-width="3"/></g><g fill="#fff"><path class="sp s1" d="M370 90l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="sp s2" d="M270 70l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path class="sp s3" d="M150 66l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg></div>
 <div class="road"><div class="ln dash"></div><div class="mv mvbr"><svg viewBox="0 0 120 70"><g class="bswing"><rect x="30" y="8" width="62" height="20" rx="8" fill="#c8964a"/><rect x="35" y="28" width="52" height="10" fill="#efe2c4"/></g><g fill="#fff"><path class="sp s1" d="M12 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="sp s2" d="M100 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg></div></div></div>
 <section id="hizmet"><div class="w"><div class="hd"><h2>Hizmetlerimiz</h2><p>Ayakkabınız için ne yapmamızı istersiniz? <b>Google'da 4,6 · 87 yorum</b></p></div><div class="cats"><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="16" rx="16" ry="6"/><path d="M8 16v16c0 3 7 6 16 6s16-3 16-6V16"/></svg><h3>Boya ve cila</h3><p>Rengi canlandıran boya</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><path d="M24 6l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM38 32l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><h3>Parlatma</h3><p>Parlaklık, uzun süre</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><path d="M6 30c0-8 4-12 8-12l8-2c3 5 8 7 14 8l8 2c3 1 4 3 4 6v4H6z"/><path d="M6 36h40"/></svg><h3>Deri bakımı</h3><p>Çatlama ve kurumaya karşı</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="12" rx="4"/><path d="M10 26v8M16 26v8M22 26v8M28 26v8M34 26v8M40 26v8"/></svg><h3>Temizlik</h3><p>Detaylı temizlik</p></a></div></div></section>

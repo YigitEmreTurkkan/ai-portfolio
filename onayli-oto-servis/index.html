@@ -231,13 +231,84 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .two .box .btns{margin-top:20px}
 @media(max-width:960px){.logo b{font-size:15px;letter-spacing:1px;white-space:nowrap}.logo small{font-size:7.5px;letter-spacing:1.6px;white-space:nowrap}.mark{flex:none}.hr .big{width:86%}.hr{min-height:220px}.mvcar{width:170px}.mvsc{width:100px}.road .ln{top:58px}.road .ln.pipe{top:54px}}
 @media(prefers-reduced-motion:reduce){.mv,.pf,.glow,.gasl,.wv path,.pole,.bl1,.bl2,.h,.cir path,.scan,.gear,.chip,.brush,.shine,.bswing,.sp,.road .ln,.road .ln:after{animation:none!important}.mv{left:55%}}
+/* APPLE */
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#f5f5f7}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--ink);letter-spacing:-.011em;background:#fff}
+header{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav{height:52px;gap:24px}
+.logo{border:0;padding-right:0;gap:10px}
+.mark{width:28px;height:28px;border-radius:8px}
+.mark svg{width:22px;height:17px}
+.logo b{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo small{font-size:8.5px;letter-spacing:.14em;font-weight:500;color:var(--mut);white-space:nowrap}
+nav{justify-content:center;gap:30px}
+nav a{font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;padding:0;border:0;color:#424245}
+nav a:hover{border:0;color:#000}
+.tel{font-size:13px;font-weight:500;letter-spacing:0}
+.tel svg{width:15px;height:15px}
+.hero{display:flex;flex-direction:column;align-items:center;background:#fff;color:var(--ink);min-height:0;padding:76px 0 0;text-align:center;overflow:hidden}
+.hl{padding:0 24px;align-items:center;display:flex;flex-direction:column;justify-content:flex-start}
+.hl:after{display:none}
+.eyebrow{color:var(--red);font-size:19px;letter-spacing:-.01em;text-transform:none;font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(42px,8vw,88px);line-height:1.03;font-weight:700;letter-spacing:-.045em;text-transform:none;max-width:980px}
+.hl p{color:var(--mut);font-size:clamp(18px,2.2vw,24px);max-width:620px;margin:20px auto 30px;line-height:1.4;font-weight:400}
+.btns{justify-content:center}
+.btn{border-radius:980px;text-transform:none;letter-spacing:0;font-size:17px;font-weight:400;padding:12px 26px;border:1px solid var(--red)}
+.btn:hover{background:var(--red);color:#fff;filter:brightness(1.1)}
+.btn.l{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.l:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.d{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.d:hover{background:#000;color:#fff}
+.hr{margin:56px 20px 0;width:calc(100% - 40px);max-width:1100px;border-radius:32px 32px 0 0;background:radial-gradient(ellipse at 50% 25%,#34343b 0,#101013 62%,#08080a 100%);min-height:380px;display:grid;place-items:center;overflow:hidden;animation:none}
+.road{position:relative;left:auto;right:auto;bottom:auto;width:calc(100% - 40px);max-width:1100px;border-radius:0 0 32px 32px;overflow:hidden!important;background:#08080a;border-top:0}
+.hero{padding-bottom:0}
+section{padding:110px 0}
+.hd{display:block;text-align:center;margin-bottom:60px}
+.hd h2{font-size:clamp(32px,5.2vw,56px);font-weight:700;text-transform:none;letter-spacing:-.04em;line-height:1.06}
+.hd h2:after{display:none}
+.hd p{margin:16px auto 0;max-width:620px;font-size:20px;color:var(--mut);line-height:1.4}
+.hd p b{display:block;margin-top:10px;font-size:15px;color:var(--ink);font-weight:600}
+.cats{border:0;gap:16px;grid-template-columns:repeat(4,1fr)}
+.cat{background:var(--bg);border:0!important;border-radius:26px;padding:40px 22px 32px;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.cat:hover{background:#ececf1;transform:scale(1.025)}
+.cat:hover:after{display:none}
+.cat svg{stroke:var(--red);width:54px;height:54px;stroke-width:1.6}
+.cat h3{font-size:20px;text-transform:none;letter-spacing:-.02em;font-weight:600}
+.cat p{font-size:15.5px;margin-top:8px}
+.svc{background:#000;color:#f5f5f7}
+.svc .hd p{color:#a1a1a6}
+.sg{gap:16px;background:transparent;border:0}
+.sg div{background:#1d1d1f;border-radius:26px;padding:36px 28px}
+.sg div:hover{background:#2a2a2d}
+.sg i{font-size:17px;letter-spacing:0;color:var(--red)}
+.sg h3{text-transform:none;font-size:23px;font-weight:600;letter-spacing:-.025em}
+.sg p{font-size:16px;color:#a1a1a6}
+.svc .btns{margin-top:48px}
+.why{text-align:center;gap:48px}
+.why b{font-size:76px;font-weight:700;color:var(--red);letter-spacing:-.04em;opacity:.95}
+.why h3{text-transform:none;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.why p{font-size:17px}
+.gr{background:var(--bg)}
+.box{border:0;border-radius:30px;padding:44px}
+.box h3{text-transform:none;font-size:26px;font-weight:600;letter-spacing:-.025em}
+.box>p{font-size:16px}
+.box input,.box select,.box textarea{border-radius:14px;border:1px solid #d2d2d7;padding:16px;font-size:17px;background:#fff}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(0,113,227,.0)}
+.box dl dt{text-transform:none;letter-spacing:0;font-size:13px;color:var(--mut);font-weight:500}
+.box dl dd{font-size:19px}
+.box dl dd.big{font-size:32px;font-weight:700;letter-spacing:-.03em}
+footer{background:var(--bg);color:var(--mut);border-top:1px solid #d2d2d7}
+.wa{border-radius:50%}
+.prog{height:2px}
+@media(max-width:960px){.hero{padding-top:44px}.hr{margin-top:36px;min-height:260px;border-radius:24px 24px 0 0}.road{border-radius:0 0 24px 24px}.cats{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 1fr}section{padding:72px 0}.box{padding:30px}}
+@media(max-width:520px){.sg{grid-template-columns:1fr}.cat{padding:30px 14px 24px}.cat h3{font-size:17px}.hd p{font-size:17px}}
 </style></head><body>
 <div class="prog" id="prog"></div>
 <header><div class="w nav"><a class="logo" href="#"><div class="mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/><circle cx="24" cy="24" r="14"/></svg></div><div><b>ONAYLI OTO SERVİS</b><small>OTO SERVİS VE BAKIM</small></div></a>
 <nav id="menu"><a href="#hizmet">Hizmetler</a><a href="#surec">Süreç</a><a href="#randevu">Randevu</a><a href="#iletisim">İletişim</a></nav>
 <a class="tel" href="tel:+905346298758"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg><b>0534 629 87 58</b></a>
 <button class="burger" id="bg" aria-label="Menü"><i></i><i></i><i></i></button></div></header>
-<div class="hero"><div class="hl"><div class="eyebrow">Bakım · Arıza · Servis</div><h1>Aracınız<br>güvenilir<br>ellerde.</h1><p>Periyodik bakım ve arıza tespiti. Sorununuzu anlatın, ön bilgiyi WhatsApp'tan alın.</p><div class="btns"><a class="btn" href="#randevu">Servis randevusu</a><a class="btn l" href="https://wa.me/905346298758" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div></div>
+<div class="hero"><div class="hl"><div class="eyebrow">Bakım · Arıza · Servis</div><h1>Aracınız güvenilir ellerde.</h1><p>Periyodik bakım ve arıza tespiti. Sorununuzu anlatın, ön bilgiyi WhatsApp'tan alın.</p><div class="btns"><a class="btn" href="#randevu">Servis randevusu</a><a class="btn l" href="https://wa.me/905346298758" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div></div>
 <div class="hr"><svg viewBox="0 0 420 240" class="big"><g transform="translate(150 120)" class="gear"><path d="M0-62 12-62 16-48 30-54 40-44 34-30 48-26 48-12 34-8 34 8 48 12 48 26 34 30 40 44 30 54 16 48 12 62-12 62-16 48-30 54-40 44-34 30-48 26-48 12-34 8-34-8-48-12-48-26-34-30-40-44-30-54-16-48Z" fill="#26262c" stroke="#e6e6ec" stroke-width="4"/><circle r="22" fill="none" stroke="var(--red)" stroke-width="6"/></g><g transform="translate(272 70)" class="gear2"><path d="M0-36 8-36 10-28 20-32 26-26 22-18 30-14 30-6 22-4 22 4 30 6 30 14 22 18 26 26 20 32 10 28 8 36-8 36-10 28-20 32-26 26-22 18-30 14-30 6-22 4-22-4-30-6-30-14-22-18-26-26-20-32-10-28-8-36Z" fill="none" stroke="var(--red)" stroke-width="4"/><circle r="12" fill="none" stroke="var(--red)" stroke-width="4"/></g><g class="wr" transform="translate(300 170) rotate(-35)"><rect x="-6" y="-6" width="120" height="14" rx="6" fill="#c9c9d0"/><circle cx="0" cy="0" r="22" fill="none" stroke="#c9c9d0" stroke-width="10"/></g></svg></div>
 <div class="road"><div class="ln dash"></div><div class="mv mvg"><svg viewBox="0 0 80 80"><g class="gear" transform="translate(40 40)"><path d="M0-30 6-30 8-23 16-26 21-21 17-14 24-11 24-5 17-3 17 3 24 5 24 11 17 14 21 21 16 26 8 23 6 30-6 30-8 23-16 26-21 21-17 14-24 11-24 5-17 3-17-3-24-5-24-11-17-14-21-21-16-26-8-23-6-30Z" fill="#17171a" stroke="var(--red)" stroke-width="4"/><circle r="9" fill="none" stroke="#e6e6ec" stroke-width="4"/></g></svg></div></div></div>
 <section id="hizmet"><div class="w"><div class="hd"><h2>Servis hizmetleri</h2><p>Arızayı anlatın, ne yapılacağını önceden konuşalım. <b>Google'da 4,7 · 30 yorum</b></p></div><div class="cats"><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/><circle cx="24" cy="24" r="14"/></svg><h3>Şanzıman</h3><p>Arıza ve bakım</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-9 14L8 35l5 5 13-13a10 10 0 0 0 14-9l-6 5-5-2-2-5z"/></svg><h3>Periyodik bakım</h3><p>Yağ, filtre, genel kontrol</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="2"/><rect x="19" y="19" width="10" height="10"/><path d="M18 13V6M24 13V6M30 13V6M18 42v-7M24 42v-7M30 42v-7M13 18H6M13 24H6M13 30H6M42 18h-7M42 24h-7M42 30h-7"/></svg><h3>Arıza tespiti</h3><p>Elektronik ve mekanik kontrol</p></a><a class="cat" href="#randevu"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 8v32M10 16l28 16M10 32l28-16"/></svg><h3>Fren ve yürüyen</h3><p>Kontrol ve onarım</p></a></div></div></section>
